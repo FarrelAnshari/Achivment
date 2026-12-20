@@ -15,10 +15,20 @@ public class Book {
     public void setAuthor(String author) { this.author = author; }
 
     public int getStock() { return stock; }
-    public void setStock(int stock) { this.stock = stock; }
+    public void setStock(int stock) {
+        if (stock < 0) {
+            throw new IllegalArgumentException("Stok tidak boleh negatif.");
+        }
+        this.stock = stock;
+    }
 
     public double getPrice() { return price; }
-    public void setPrice(double price) { this.price = price; }
+    public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Harga tidak boleh negatif.");
+        }
+        this.price = price;
+    }
 
     // Metode untuk menghitung diskon (Extract Method)
     public double calculateDiscount() {
